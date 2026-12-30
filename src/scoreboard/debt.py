@@ -97,13 +97,16 @@ def oxlint_target() -> str:
     )
     if arch is None:
         raise LinterUnavailableError(f"no pinned oxlint build for architecture {machine!r}")
-    if sys.platform.startswith("linux"):
+    # Read into a local first: mypy evaluates `sys.platform` comparisons for the platform it is
+    # run on, so testing it directly makes every other branch unreachable to the type checker.
+    host = sys.platform
+    if host.startswith("linux"):
         return f"{arch}-unknown-linux-gnu"
-    if sys.platform == "darwin":
+    if host == "darwin":
         return f"{arch}-apple-darwin"
-    if sys.platform == "win32":
+    if host == "win32":
         return f"{arch}-pc-windows-msvc"
-    raise LinterUnavailableError(f"no pinned oxlint build for platform {sys.platform!r}")
+    raise LinterUnavailableError(f"no pinned oxlint build for platform {host!r}")
 
 
 def _verify(data: bytes, expected: str, source: str) -> None:
