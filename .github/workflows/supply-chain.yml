@@ -86,7 +86,7 @@ jobs:
           diff -u requirements.txt /tmp/requirements.txt
           diff -u requirements-build.txt /tmp/requirements-build.txt
         env:
-          EXCLUDE_NEWER: "2026-08-02T00:00:00Z"
+          EXCLUDE_NEWER: "2026-10-19T00:00:00Z"
 
   actions-pinned:
     name: Actions are pinned to commit SHAs
